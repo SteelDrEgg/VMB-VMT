@@ -36,6 +36,7 @@ SOFTWARE.
 #include "openvr_driver.h"
 #include <thread>
 #include <mutex>
+#include <chrono>
 #include <deque>
 #include "Eigen/Dense"
 #include "json.hpp"
