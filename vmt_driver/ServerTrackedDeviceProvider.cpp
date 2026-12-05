@@ -50,6 +50,9 @@ namespace VMTDriver {
     //仮想デバイス内部インデックスの範囲内に収まっているかをチェックする
     bool ServerTrackedDeviceProvider::IsVMTDeviceIndex(int index)
     {
+        // FIXIT: off-by-one from upstream; should be `index < m_devices.size()`.
+        // index == 58 passes this check and GetDevice(58) reads past the end of m_devices.
+        // VrMocapBox only sends 0-57, so it is not reachable from our side.
         return (index >= 0 && index <= m_devices.size());
     }
 
