@@ -973,12 +973,12 @@ namespace VMTDriver {
         m_propertyContainer = VRProperties()->TrackedDeviceToPropertyContainer(unObjectId);
 
         //OpenVR デバイスプロパティの設定
-        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_TrackingSystemName_String, "VirtualMotionTracker"));
+        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_TrackingSystemName_String, "VrMocapBox"));
         LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_ModelNumber_String, m_serial.c_str()));
         LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_SerialNumber_String, m_serial.c_str()));
-        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_RenderModelName_String, "{vmt}vmt_rendermodel"));
+        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_RenderModelName_String, "{vmb}vmb_rendermodel"));
         LogIfETrackedPropertyError(VRProperties()->SetBoolProperty(m_propertyContainer, Prop_WillDriftInYaw_Bool, false));
-        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_ManufacturerName_String, "VirtualMotionTracker"));
+        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_ManufacturerName_String, "VrMocapBox"));
         LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_TrackingFirmwareVersion_String, Version.c_str()));
         LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_HardwareRevision_String, Version.c_str()));
 
@@ -989,7 +989,7 @@ namespace VMTDriver {
 
         LogIfETrackedPropertyError(VRProperties()->SetBoolProperty(m_propertyContainer, Prop_Firmware_UpdateAvailable_Bool, false));
         LogIfETrackedPropertyError(VRProperties()->SetBoolProperty(m_propertyContainer, Prop_Firmware_ManualUpdate_Bool, true));
-        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_Firmware_ManualUpdateURL_String, "https://github.com/gpsnmeajp/VirtualMotionTracker"));
+        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_Firmware_ManualUpdateURL_String, "https://github.com/SteelDrEgg/VMB-VMT"));
         LogIfETrackedPropertyError(VRProperties()->SetUint64Property(m_propertyContainer, Prop_HardwareRevision_Uint64, 0));
         LogIfETrackedPropertyError(VRProperties()->SetUint64Property(m_propertyContainer, Prop_FirmwareVersion_Uint64, 0));
         LogIfETrackedPropertyError(VRProperties()->SetUint64Property(m_propertyContainer, Prop_FPGAVersion_Uint64, 0));
@@ -1008,19 +1008,19 @@ namespace VMTDriver {
         LogIfETrackedPropertyError(VRProperties()->SetBoolProperty(m_propertyContainer, Prop_Firmware_ForceUpdateRequired_Bool, false));
 
         LogIfETrackedPropertyError(VRProperties()->SetUint64Property(m_propertyContainer, Prop_ParentDriver_Uint64, 0));
-        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_ResourceRoot_String, "vmt"));
-        std::string RegisteredDeviceType_String = std::string("vmt/");
+        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_ResourceRoot_String, "vmb"));
+        std::string RegisteredDeviceType_String = std::string("vmb/");
         RegisteredDeviceType_String += m_serial.c_str();
         LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_RegisteredDeviceType_String, RegisteredDeviceType_String.c_str()));
 
         if (m_CompatibleMode && (m_deviceClass == ETrackedDeviceClass::TrackedDeviceClass_Controller)) {
-            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_InputProfilePath_String, "{vmt}/input/vmt_compatible_profile.json")); //Knuckles互換モード
+            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_InputProfilePath_String, "{vmb}/input/vmb_compatible_profile.json")); //Knuckles互換モード
         }
         else if (m_CompatibleMode && (m_deviceClass == ETrackedDeviceClass::TrackedDeviceClass_GenericTracker)) {
             LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_InputProfilePath_String, "{htc}/input/vive_tracker_profile.json")); //Tracker互換モード
         }
         else {
-            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_InputProfilePath_String, "{vmt}/input/vmt_profile.json")); //VMTモード
+            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_InputProfilePath_String, "{vmb}/input/vmb_profile.json")); //VMTモード
         }
         LogIfETrackedPropertyError(VRProperties()->SetBoolProperty(m_propertyContainer, Prop_NeverTracked_Bool, false));
 
@@ -1040,15 +1040,15 @@ namespace VMTDriver {
         LogIfETrackedPropertyError(VRProperties()->SetFloatProperty(m_propertyContainer, Prop_DisplayMinAnalogGain_Float, 1.0f));
         LogIfETrackedPropertyError(VRProperties()->SetFloatProperty(m_propertyContainer, Prop_DisplayMaxAnalogGain_Float, 1.0f));
 
-        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceOff_String, "{vmt}/icons/Off32x32.png"));
-        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceSearching_String, "{vmt}/icons/Searching32x32.png"));
-        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceSearchingAlert_String, "{vmt}/icons/SearchingAlert32x32.png"));
-        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceReady_String, "{vmt}/icons/Ready32x32.png"));
-        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceReadyAlert_String, "{vmt}/icons/ReadyAlert32x32.png"));
-        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceNotReady_String, "{vmt}/icons/NotReady32x32.png"));
-        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceStandby_String, "{vmt}/icons/Standby32x32.png"));
-        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceStandbyAlert_String, "{vmt}/icons/StandbyAlert32x32.png"));
-        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceAlertLow_String, "{vmt}/icons/AlertLow32x32.png"));
+        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceOff_String, "{vmb}/icons/Off32x32.png"));
+        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceSearching_String, "{vmb}/icons/Searching32x32.png"));
+        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceSearchingAlert_String, "{vmb}/icons/SearchingAlert32x32.png"));
+        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceReady_String, "{vmb}/icons/Ready32x32.png"));
+        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceReadyAlert_String, "{vmb}/icons/ReadyAlert32x32.png"));
+        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceNotReady_String, "{vmb}/icons/NotReady32x32.png"));
+        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceStandby_String, "{vmb}/icons/Standby32x32.png"));
+        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceStandbyAlert_String, "{vmb}/icons/StandbyAlert32x32.png"));
+        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceAlertLow_String, "{vmb}/icons/AlertLow32x32.png"));
 
         LogIfETrackedPropertyError(VRProperties()->SetBoolProperty(m_propertyContainer, Prop_HasDisplayComponent_Bool, false));
         LogIfETrackedPropertyError(VRProperties()->SetBoolProperty(m_propertyContainer, Prop_HasCameraComponent_Bool, false));
@@ -1147,14 +1147,14 @@ namespace VMTDriver {
         }
         if (m_CompatibleMode) {
             //互換アイコンにする
-            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceSearching_String, "{vmt}/icons/Searching32x32_compatible.png"));
-            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceSearchingAlert_String, "{vmt}/icons/SearchingAlert32x32_compatible.png"));
-            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceReady_String, "{vmt}/icons/Ready32x32_compatible.png"));
-            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceReadyAlert_String, "{vmt}/icons/ReadyAlert32x32_compatible.png"));
-            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceNotReady_String, "{vmt}/icons/NotReady32x32_compatible.png"));
-            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceStandby_String, "{vmt}/icons/Standby32x32_compatible.png"));
-            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceStandbyAlert_String, "{vmt}/icons/StandbyAlert32x32_compatible.png"));
-            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceAlertLow_String, "{vmt}/icons/AlertLow32x32_compatible.png"));
+            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceSearching_String, "{vmb}/icons/Searching32x32_compatible.png"));
+            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceSearchingAlert_String, "{vmb}/icons/SearchingAlert32x32_compatible.png"));
+            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceReady_String, "{vmb}/icons/Ready32x32_compatible.png"));
+            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceReadyAlert_String, "{vmb}/icons/ReadyAlert32x32_compatible.png"));
+            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceNotReady_String, "{vmb}/icons/NotReady32x32_compatible.png"));
+            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceStandby_String, "{vmb}/icons/Standby32x32_compatible.png"));
+            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceStandbyAlert_String, "{vmb}/icons/StandbyAlert32x32_compatible.png"));
+            LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_NamedIconPathDeviceAlertLow_String, "{vmb}/icons/AlertLow32x32_compatible.png"));
         }
 
         m_alreadyRegistered = true;

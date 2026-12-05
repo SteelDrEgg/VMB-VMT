@@ -1,34 +1,34 @@
 {
   "jsonid" : "input_profile",
-  "controller_type": "vmt",
+  "controller_type": "vmb",
   "device_class" : "TrackedDeviceClass_Controller",
-  "resource_root" : "vmt",
-  "driver_name" : "vmt",
-  "legacy_binding" :  "{vmt}/input/legacy_bindings_vmt.json",
+  "resource_root" : "vmb",
+  "driver_name" : "vmb",
+  "legacy_binding" :  "{vmb}/input/legacy_bindings_vmb.json",
   "input_bindingui_mode" : "single_device",
   "should_show_binding_errors": true,
   "input_bindingui_left" :
   {
-    "image": "{vmt}/input/binding_image_light.png"
+    "image": "{vmb}/input/binding_image_light.png"
   },
   "input_bindingui_right" :
   {
-    "image": "{vmt}/input/binding_image_light.png"
+    "image": "{vmb}/input/binding_image_light.png"
   },
   "tracker_types" : {
-    "TrackerRole_Handed":"{vmt}/input/vmt_profile_handed.json",
-    "TrackerRole_LeftFoot":"{vmt}/input/vmt_profile_leftfoot.json",
-    "TrackerRole_RightFoot":"{vmt}/input/vmt_profile_rightfoot.json",
-    "TrackerRole_LeftShoulder":"{vmt}/input/vmt_profile_leftshoulder.json",
-    "TrackerRole_RightShoulder":"{vmt}/input/vmt_profile_rightshoulder.json",
-    "TrackerRole_LeftElbow":"{vmt}/input/vmt_profile_leftelbow.json",
-    "TrackerRole_RightElbow":"{vmt}/input/vmt_profile_rightelbow.json",
-    "TrackerRole_LeftKnee":"{vmt}/input/vmt_profile_leftknee.json",
-    "TrackerRole_RightKnee":"{vmt}/input/vmt_profile_rightknee.json",
-    "TrackerRole_Waist":"{vmt}/input/vmt_profile_waist.json",
-    "TrackerRole_Chest":"{vmt}/input/vmt_profile_chest.json",
-    "TrackerRole_Camera":"{vmt}/input/vmt_profile_camera.json",
-    "TrackerRole_Keyboard":"{vmt}/input/vmt_profile_keyboard.json"
+    "TrackerRole_Handed":"{vmb}/input/vmb_profile_handed.json",
+    "TrackerRole_LeftFoot":"{vmb}/input/vmb_profile_leftfoot.json",
+    "TrackerRole_RightFoot":"{vmb}/input/vmb_profile_rightfoot.json",
+    "TrackerRole_LeftShoulder":"{vmb}/input/vmb_profile_leftshoulder.json",
+    "TrackerRole_RightShoulder":"{vmb}/input/vmb_profile_rightshoulder.json",
+    "TrackerRole_LeftElbow":"{vmb}/input/vmb_profile_leftelbow.json",
+    "TrackerRole_RightElbow":"{vmb}/input/vmb_profile_rightelbow.json",
+    "TrackerRole_LeftKnee":"{vmb}/input/vmb_profile_leftknee.json",
+    "TrackerRole_RightKnee":"{vmb}/input/vmb_profile_rightknee.json",
+    "TrackerRole_Waist":"{vmb}/input/vmb_profile_waist.json",
+    "TrackerRole_Chest":"{vmb}/input/vmb_profile_chest.json",
+    "TrackerRole_Camera":"{vmb}/input/vmb_profile_camera.json",
+    "TrackerRole_Keyboard":"{vmb}/input/vmb_profile_keyboard.json"
   },
   "input_source" :
   {
@@ -282,11 +282,11 @@
   "default_bindings": [
     {
       "app_key": "openvr.component.vrcompositor",
-      "binding_url": "vrcompositor_binding_vmt.json"
+      "binding_url": "vrcompositor_binding_vmb.json"
     },
     {
       "app_key": "system.generated.virtualmotioncapture.exe",
-      "binding_url": "virtualmotioncapture_binding_vmt.json"
+      "binding_url": "virtualmotioncapture_binding_vmb.json"
     }
   ]
 }

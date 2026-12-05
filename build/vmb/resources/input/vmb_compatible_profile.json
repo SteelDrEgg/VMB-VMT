@@ -2,18 +2,18 @@
   "jsonid" : "input_profile",
   "controller_type": "knuckles",
   "device_class" : "TrackedDeviceClass_Controller",
-  "resource_root" : "vmt",
-  "driver_name" : "vmt",
+  "resource_root" : "vmb",
+  "driver_name" : "vmb",
   "legacy_binding" :  "{indexcontroller}/input/legacy_bindings_index_controller.json",
   "input_bindingui_mode" : "controller_handed",
   "should_show_binding_errors": true,
   "input_bindingui_left" :
   {
-    "image": "{vmt}/input/binding_image_light.png"
+    "image": "{vmb}/input/binding_image_light.png"
   },
   "input_bindingui_right" :
   {
-    "image": "{vmt}/input/binding_image_light.png"
+    "image": "{vmb}/input/binding_image_light.png"
   },
   "input_source" :
   {

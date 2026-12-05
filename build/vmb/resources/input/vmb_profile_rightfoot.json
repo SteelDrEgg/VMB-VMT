@@ -1,20 +1,20 @@
 {
   "jsonid" : "input_profile",
-  "controller_type": "vmt_rightfoot",
+  "controller_type": "vmb_rightfoot",
   "device_class" : "TrackedDeviceClass_Controller",
-  "resource_root" : "vmt",
-  "driver_name" : "vmt",
-  "legacy_binding" :  "{vmt}/input/legacy_bindings_vmt.json",
+  "resource_root" : "vmb",
+  "driver_name" : "vmb",
+  "legacy_binding" :  "{vmb}/input/legacy_bindings_vmb.json",
   "legacy_profile" :  "none",
   "input_bindingui_mode" : "single_device",
   "should_show_binding_errors": true,
   "input_bindingui_left" :
   {
-    "image": "{vmt}/input/binding_image_light.png"
+    "image": "{vmb}/input/binding_image_light.png"
   },
   "input_bindingui_right" :
   {
-    "image": "{vmt}/input/binding_image_light.png"
+    "image": "{vmb}/input/binding_image_light.png"
   },
   "input_source" :
   {
@@ -268,7 +268,7 @@
   "default_bindings": [
     {
       "app_key": "openvr.component.vrcompositor",
-      "binding_url": "vrcompositor_binding_vmt.json"
+      "binding_url": "vrcompositor_binding_vmb.json"
     }
   ]
 }

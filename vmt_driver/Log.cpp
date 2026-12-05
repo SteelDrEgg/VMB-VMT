@@ -51,10 +51,10 @@ namespace VMTDriver {
         s_logCounter++;
 
         if (handle != nullptr) {
-            handle->Log(("[VMT] " + msg).c_str());
+            handle->Log(("[VMB] " + msg).c_str());
 
             if (s_logCounter > logMax) {
-                handle->Log("[VMT] Too many log");
+                handle->Log("[VMB] Too many log");
             }
         }
     }

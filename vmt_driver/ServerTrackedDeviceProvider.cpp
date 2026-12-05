@@ -195,7 +195,7 @@ namespace VMTDriver {
         m_pDriverContext = pDriverContext;
 
         //セットアップへプロセス起動中を伝達するMutex
-        ::CreateMutexA(nullptr, FALSE, "VMT_Mutex");
+        ::CreateMutexA(nullptr, FALSE, "VMB_Mutex");
 
         //ログをオープン
         Log::Open(VRDriverLog());
@@ -223,7 +223,7 @@ namespace VMTDriver {
         for (int i = 0; i < m_devices.size(); i++)
         {
             //シリアル番号を準備
-            string name = "VMT_";
+            string name = "VMB_";
             name.append(std::to_string(i));
             m_devices[i].SetDeviceSerial(name);
 

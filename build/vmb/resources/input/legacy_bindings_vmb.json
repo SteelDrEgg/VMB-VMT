@@ -124,7 +124,7 @@
          ]
       }
    },
-   "controller_type" : "vmt",
+   "controller_type" : "vmb",
    "description" : "",
    "name" : "Default binding"
 }

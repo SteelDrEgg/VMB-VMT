@@ -35,8 +35,8 @@ namespace VMTDriver {
 
 		//Config
 		Eigen::Matrix4d m_RoomToDriverMatrix = Eigen::Matrix4d::Identity();
-		int m_receivePort{ 39570 };
-		int m_sendPort{ 39571 };
+		int m_receivePort{ 39580 };
+		int m_sendPort{ 39581 };
 		bool m_optoutTrackingRole{ true };
 		bool m_RejectWhenCannotTracking{ true };
 		bool m_SkeletonInput{ true };
