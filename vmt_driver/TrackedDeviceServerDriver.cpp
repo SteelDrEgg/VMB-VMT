@@ -472,6 +472,14 @@ namespace VMTDriver {
         return pose;
     }
 
+    std::mutex TrackedDeviceServerDriver::s_registeredTypeMutex;
+
+    int TrackedDeviceServerDriver::GetRegisteredType()
+    {
+        std::lock_guard<std::mutex> lock(s_registeredTypeMutex);
+        return m_registeredType;
+    }
+
     //仮想デバイスからOpenVRへデバイスの登録を依頼する
     //(ここではm_propertyContainerの操作はできない。この後にActivateがコールされる)
     void TrackedDeviceServerDriver::RegisterToVRSystem(int type)
@@ -533,6 +541,10 @@ namespace VMTDriver {
                 m_CompatibleMode = true;
             }
 
+            {
+                std::lock_guard<std::mutex> lock(s_registeredTypeMutex);
+                m_registeredType = type;
+            }
             m_registrationInProgress = true;
             LogIfFalse(VRServerDriverHost()->TrackedDeviceAdded(m_serial.c_str(), m_deviceClass, this));
         }
@@ -976,7 +988,7 @@ namespace VMTDriver {
         LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_TrackingSystemName_String, "VrMocapBox"));
         LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_ModelNumber_String, m_serial.c_str()));
         LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_SerialNumber_String, m_serial.c_str()));
-        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_RenderModelName_String, "{vmb}vmb_rendermodel"));
+        LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_RenderModelName_String, "{vmb}vmb_tracker"));
         LogIfETrackedPropertyError(VRProperties()->SetBoolProperty(m_propertyContainer, Prop_WillDriftInYaw_Bool, false));
         LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_ManufacturerName_String, "VrMocapBox"));
         LogIfETrackedPropertyError(VRProperties()->SetStringProperty(m_propertyContainer, Prop_TrackingFirmwareVersion_String, Version.c_str()));

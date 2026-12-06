@@ -26,7 +26,7 @@ SOFTWARE.
 
 //通信系の処理の管理、OSC情報の送受信を行う
 namespace VMTDriver {
-	const string Version{ "VMB_015" };
+	const string Version{ "VMB_016" };
 
 	class OSCReceiver : public osc::OscPacketListener {
 	private:
@@ -45,6 +45,7 @@ namespace VMTDriver {
 	public:
 		static void OSCReceiver::SendLog(int stat, string msg);
 		static void OSCReceiver::SendAlive();
+		static void OSCReceiver::SendRegistered();
 		static void OSCReceiver::SendHaptic(int index, float frequency, float amplitude, float duration);
 		static void OSCReceiver::SendUnavailable(int code, std::string reason);
 		static void OSCReceiver::SendDevices(string msg);

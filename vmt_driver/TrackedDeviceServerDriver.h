@@ -23,6 +23,7 @@ SOFTWARE.
 */
 #pragma once
 #include "dllmain.h"
+#include <mutex>
 
 //OpenVRデバイス
 //サーバーにぶら下がる子である
@@ -118,6 +119,9 @@ namespace VMTDriver {
     {
     private:
         bool m_alreadyRegistered = false;
+        //TrackedDeviceAdded時に確定したデバイスタイプ(0=未登録)。s_registeredTypeMutexで保護
+        int m_registeredType = 0;
+        static std::mutex s_registeredTypeMutex;
         bool m_registrationInProgress = false;
         bool m_CompatibleMode = false;
         string m_serial{ "" };
@@ -161,6 +165,7 @@ namespace VMTDriver {
         void SetRawPose(RawPose rawPose);
         DriverPose_t RawPoseToPose();
         void RegisterToVRSystem(int type);
+        int GetRegisteredType(); //0=未登録, それ以外=登録時のタイプ(スレッドセーフ)
         void UpdatePoseToVRSystem();
 
         void UpdateButtonInput(uint32_t index, bool value, double timeoffset);

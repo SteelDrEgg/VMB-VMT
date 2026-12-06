@@ -33,6 +33,7 @@ namespace VMTDriver {
         vector<TrackedDeviceServerDriver> m_devices{};
         IVRDriverContext* m_pDriverContext = nullptr;
         std::string m_installPath{ "" };
+        std::string m_sessionId{ "" };
         std::vector<std::string> m_subscribeDevices;
 
     public:
@@ -42,6 +43,7 @@ namespace VMTDriver {
         void DeviceResetAll();
         bool IsVMTDeviceIndex(int index);
         std::string GetInstallPath();
+        std::string GetSessionId();
         std::string GetOpenVRDevicesString();
         void SubscribeDevice(std::string serial);
         void UnsubscribeDevice(std::string serial);

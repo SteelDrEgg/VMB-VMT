@@ -159,9 +159,15 @@ enable 1=on, 0=off
 stat(int): Status(0=info,1=warn,2=err)  
 msg(string): Message  
   
-**/VMT/Out/Alive version, installpath**  
+**/VMT/Out/Alive version, installpath, sessionid**  
 version(string): Version  
 installpath(string): Driver installed path
+sessionid(string): Unique id per driver process start (changes on every SteamVR/driver restart)  
+
+**/VMT/Out/Registered sessionid, [index, type]...**  
+Sent right after every Alive (~1 s). Lists every device index registered with SteamVR in this driver session and the type it was registered as (fixed at registration; later type changes are ignored by the driver). Ordered by index; only sessionid when nothing is registered.  
+sessionid(string): Same as in Alive  
+index(int), type(int): repeated pairs
   
 **/VMT/Out/Haptic index, frequency, amplitude, duration**  
 frequency(float): frequency  

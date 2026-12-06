@@ -116,7 +116,26 @@ namespace VMTDriver {
 		packet << osc::BeginMessage("/VMT/Out/Alive")
 			<< Version.c_str()
 			<< GetServer()->GetInstallPath().c_str()
+			<< GetServer()->GetSessionId().c_str()
 			<< osc::EndMessage;
+		DirectOSC::OSC::GetInstance().GetSocketTx().Send(packet.Data(), packet.Size());
+	}
+
+	//登録済みデバイス一覧(index,登録時type)を送信する
+	void OSCReceiver::SendRegistered() {
+		const size_t bufsize = 8192; //58組でも十分
+		char buf[bufsize]{};
+		osc::OutboundPacketStream packet(buf, bufsize);
+		packet << osc::BeginMessage("/VMT/Out/Registered")
+			<< GetServer()->GetSessionId().c_str();
+		auto& devices = GetServer()->GetDevices();
+		for (int i = 0; i < (int)devices.size(); i++) {
+			int type = devices[i].GetRegisteredType();
+			if (type != 0) {
+				packet << i << type;
+			}
+		}
+		packet << osc::EndMessage;
 		DirectOSC::OSC::GetInstance().GetSocketTx().Send(packet.Data(), packet.Size());
 	}
 
@@ -578,6 +597,7 @@ namespace VMTDriver {
 		if (m_frame > frameCycle) {
 			//定期的に生存信号を送信
 			OSCReceiver::SendAlive();
+			OSCReceiver::SendRegistered();
 
 			//エラー状態を送信
 			if (!Config::GetInstance()->GetRoomMatrixStatus()) {

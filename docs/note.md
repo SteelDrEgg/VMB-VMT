@@ -110,9 +110,15 @@ enable 1=on, 0=off
 stat(int): 状態(0=info,1=warn,2=err)  
 msg(string): メッセージ  
   
-**/VMT/Out/Alive version, installpath**  
+**/VMT/Out/Alive version, installpath, sessionid**  
 version(string): バージョン  
 installpath(string): ドライバのインストールパス  
+sessionid(string): ドライバ起動ごとに一意なセッションID  
+
+**/VMT/Out/Registered sessionid, [index, type]...**  
+Aliveの直後に送信(約1秒毎)。このセッションでSteamVRに登録済みのデバイスのindexと登録時のtypeをindex順に列挙。未登録ならsessionidのみ。  
+sessionid(string): Aliveと同じ  
+index(int), type(int): 繰り返し  
 
 **/VMT/Out/Haptic index, frequency, amplitude, duration**  
 frequency(float): 周波数  

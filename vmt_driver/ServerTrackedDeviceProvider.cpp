@@ -22,6 +22,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
 #include "ServerTrackedDeviceProvider.h"
+#include <random>
+#include <chrono>
+#include <cstdio>
 namespace VMTDriver {
     //** 内部向け関数群 **
 
@@ -60,6 +63,12 @@ namespace VMTDriver {
     std::string ServerTrackedDeviceProvider::GetInstallPath()
     {
         return m_installPath;
+    }
+
+    //セッションIDの取得
+    std::string ServerTrackedDeviceProvider::GetSessionId()
+    {
+        return m_sessionId;
     }
 
     //全デバイス情報文字列の取得
@@ -199,6 +208,17 @@ namespace VMTDriver {
 
         //セットアップへプロセス起動中を伝達するMutex
         ::CreateMutexA(nullptr, FALSE, "VMB_Mutex");
+
+        //ドライバプロセス起動ごとに一意なセッションIDを生成(16桁hex)
+        {
+            std::random_device rd;
+            uint64_t v = ((uint64_t)rd() << 32) ^ (uint64_t)rd();
+            v ^= (uint64_t)std::chrono::steady_clock::now().time_since_epoch().count() * 0x9E3779B97F4A7C15ULL;
+            v ^= (uint64_t)std::chrono::system_clock::now().time_since_epoch().count();
+            char sid[17]{};
+            snprintf(sid, sizeof(sid), "%016llx", (unsigned long long)v);
+            m_sessionId = sid;
+        }
 
         //ログをオープン
         Log::Open(VRDriverLog());
